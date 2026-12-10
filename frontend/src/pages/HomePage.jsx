@@ -1,0 +1,221 @@
+import { useEffect, useState } from "react";
+import {
+  BadgeCheck,
+  Check,
+  Clock3,
+  ShieldCheck,
+  Star,
+  Stethoscope,
+  Users,
+} from "lucide-react";
+import ButtonLink from "../components/shared/ButtonLink.jsx";
+import Callout from "../components/shared/Callout.jsx";
+import SectionTitle from "../components/shared/SectionTitle.jsx";
+import ServiceCard from "../components/ServiceCard.jsx";
+import { careHeroScenes, gallery, services } from "../data/siteData.js";
+
+function HomePage() {
+  const [heroPhotoIndex, setHeroPhotoIndex] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const timer = window.setInterval(
+      () => setHeroPhotoIndex((index) => (index + 1) % careHeroScenes.length),
+      4200,
+    );
+
+    return () => window.clearInterval(timer);
+  }, []);
+
+  return (
+    <main>
+      <section className="relative isolate overflow-hidden bg-[#151d2b] text-white md:min-h-[445px]">
+        <div
+          key={`home-backdrop-${heroPhotoIndex}`}
+          className="absolute inset-0 z-0 scale-[1.08] bg-cover bg-[position:center_45%] after:absolute after:inset-0 after:content-[''] after:bg-[linear-gradient(90deg,rgba(16,24,36,.88)_0%,rgba(17,26,39,.66)_43%,rgba(18,28,42,.26)_100%),linear-gradient(0deg,rgba(16,24,36,.22),rgba(16,24,36,.08))]"
+          style={{
+            backgroundImage: `url("${careHeroScenes[heroPhotoIndex].src}")`,
+          }}
+          aria-hidden="true"
+        />
+
+        <div className="relative z-[1] mx-auto grid min-h-[620px] w-[calc(100%-32px)] max-w-[1180px] grid-cols-1 items-center gap-[21px] pb-6 pt-[85px] sm:min-h-[445px] sm:pb-[18px] sm:pt-[105px] md:grid-cols-[1.08fr_.92fr] md:gap-[clamp(28px,5vw,72px)] md:px-0 md:pt-[102px]">
+          <div className="max-w-[625px]">
+            <p className="page-enter w-max max-w-full rounded-full border border-white/35 bg-white/10 px-3 py-[7px] text-[11px] font-extrabold uppercase tracking-[.07em] text-[#ffd2ae]">
+              PROFESSIONAL HOME HEALTHCARE
+            </p>
+
+            <h1 className="page-enter mt-4 text-[clamp(2.25rem,11vw,3.3rem)] font-bold leading-[1] tracking-[-.045em] text-white md:text-[clamp(2.45rem,5vw,4.5rem)]">
+              Day Night Elder{" "}
+              <span className="text-[#ff914b]">Care &amp; Home</span> Nursing
+            </h1>
+
+            <p className="page-enter mt-4 max-w-xl text-sm leading-7 text-[#f3f5f7] md:text-base">
+              Best Home Nursing Care Services in Lucknow. Professional, compassionate care for
+              seniors, patients recovering at home, and families who need dependable healthcare
+              support.
+            </p>
+
+            <div className="page-enter mt-6 flex flex-wrap gap-3">
+              <ButtonLink to="/contact">Call Anytime 24/7</ButtonLink>
+              <ButtonLink outline to="/services">
+                Explore Services
+              </ButtonLink>
+            </div>
+
+            <div className="hero-proof page-enter mt-6 flex flex-wrap gap-[12px] md:gap-[26px]">
+              <div className="grid grid-cols-[18px_auto] items-center gap-x-[5px] md:grid-cols-[22px_auto] md:gap-x-2">
+                <Users className="row-span-2 text-[#ffae61]" size={19} />
+                <strong className="text-[13px] text-white md:text-[15px]">10+</strong>
+                <span className="col-start-2 mt-0.5 max-w-[85px] text-[9px] text-[#d5dce4] md:max-w-none md:text-[10px]">
+                  Professional Services
+                </span>
+              </div>
+
+              <div className="grid grid-cols-[18px_auto] items-center gap-x-[5px] md:grid-cols-[22px_auto] md:gap-x-2">
+                <ShieldCheck className="row-span-2 text-[#ffae61]" size={19} />
+                <strong className="text-[13px] text-white md:text-[15px]">24/7</strong>
+                <span className="col-start-2 mt-0.5 max-w-[85px] text-[9px] text-[#d5dce4] md:max-w-none md:text-[10px]">
+                  Home Care Support
+                </span>
+              </div>
+
+              <div className="grid grid-cols-[18px_auto] items-center gap-x-[5px] md:grid-cols-[22px_auto] md:gap-x-2">
+                <Star className="row-span-2 text-[#ffae61]" size={19} />
+                <strong className="text-[13px] text-white md:text-[15px]">100%</strong>
+                <span className="col-start-2 mt-0.5 max-w-[85px] text-[9px] text-[#d5dce4] md:max-w-none md:text-[10px]">
+                  Patient Satisfaction
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div
+            className="relative h-[245px] overflow-hidden rounded-[20px] bg-transparent sm:h-[clamp(255px,50vw,350px)] md:h-[clamp(320px,36vw,430px)]"
+            aria-label="Care team photos"
+          >
+            <img
+              key={heroPhotoIndex}
+              className="h-full w-full rounded-[20px] object-cover object-center"
+              src={careHeroScenes[heroPhotoIndex].src}
+              alt={careHeroScenes[heroPhotoIndex].alt}
+              fetchPriority="high"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section id="services" className="mx-auto w-[calc(100%-32px)] max-w-[1180px] py-[50px] md:w-[calc(100%-40px)] md:py-[62px]">
+        <SectionTitle
+          kicker="OUR SERVICES"
+          title={<>Professional care, <em className="not-italic text-[#f35c12]">at home</em></>}
+          text="From nursing care to home diagnostics, explore the services Day Night Elder Care offers in Lucknow."
+          center
+        />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {services.map((service, index) => (
+            <ServiceCard key={service.name} service={service} index={index} compact />
+          ))}
+        </div>
+        <div className="mt-8 text-center">
+          <ButtonLink to="/services">View all services</ButtonLink>
+        </div>
+      </section>
+
+      <section className="mx-auto w-[calc(100%-32px)] max-w-[1180px] pb-20 md:w-[calc(100%-40px)]">
+        <div className="reveal grid overflow-hidden rounded-[28px] bg-[url('/site/background-shape.png')] bg-cover bg-right bg-[#fffdfb] shadow-[0_18px_55px_rgba(50,32,18,.09)] md:grid-cols-2">
+          <div className="relative min-h-[300px] md:min-h-[440px]">
+            <img
+              className="absolute inset-0 h-full w-full object-cover"
+              src="/site/services/patient-caretaker.webp"
+              alt="Caregiver supporting a patient at home"
+            />
+            <div className="absolute bottom-[17px] left-[17px] flex items-center gap-2.5 rounded-[16px] bg-white/95 px-4 py-3 text-[#30271f] shadow-[0_10px_25px_#0002]">
+              <strong className="text-[27px] font-bold text-[#cf5030]">24/7</strong>
+              <span className="text-[11px] font-bold">Home care availability</span>
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-center p-7 md:p-12">
+            <p className="text-[11px] font-extrabold uppercase tracking-[.16em] text-[#e46d26]">PROFESSIONAL HOME HEALTHCARE</p>
+            <h2 className="mt-2 text-3xl font-bold text-white text-[2.5rem]">
+              We’re here to care for you
+            </h2>
+            <p className="mt-4 text-sm leading-7 text-[#f1d3bb]">
+              Day Night Elder Care &amp; Home Nursing Care Services is dedicated to providing
+              professional and compassionate healthcare at the comfort of your home.
+            </p>
+
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              {["24/7 Home Care", "Qualified Nurses", "Affordable Service", "Home Visit Available", "Experienced Caregivers", "Elderly Patient Care"].map((text) => (
+                <div key={text} className="flex items-center gap-[9px] text-[11px] font-bold text-[#bc641d]">
+                  <Check size={16} className="stroke-[3] text-[#c95731]" />
+                  {text}
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-7">
+              <ButtonLink to="/about">Learn more about us</ButtonLink>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[linear-gradient(110deg,#fff0e4,#ffdfc4)] text-[#22232a]">
+        <div className="mx-auto grid w-[calc(100%-32px)] max-w-[1180px] grid-cols-1 divide-y divide-[#22232a]/10 py-8 sm:grid-cols-3 sm:divide-x sm:divide-y-0 md:w-[calc(100%-40px)]">
+          {[
+            ["24/7", "Emergency Home Care", Clock3],
+            ["10+", "Professional Services", Stethoscope],
+            ["100%", "Patient Satisfaction", BadgeCheck],
+          ].map(([count, label, Icon]) => (
+            <div key={label} className="reveal grid grid-cols-[24px_auto] grid-rows-[auto_auto] items-center justify-center gap-x-3 px-5 py-[21px]">
+              <Icon size={24} className="row-span-2 text-[#ee6924]" />
+              <strong
+                className={count === "24/7" ? "text-[30px] font-bold" : "count-up text-[30px] font-bold"}
+                data-count={count === "24/7" ? undefined : count === "10+" ? 10 : 100}
+                data-suffix={count === "10+" ? "+" : "%"}
+              >
+                {count}
+              </strong>
+              <span className="col-start-2 text-[11px] text-[#70645b]">{label}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto w-[calc(100%-32px)] max-w-[1180px] py-[50px] md:w-[calc(100%-40px)] md:py-[62px]">
+        <div className="reveal grid gap-8 rounded-[28px] bg-[#fff0e3] p-7 md:grid-cols-[.9fr_1.1fr] md:items-center md:p-10">
+          <div>
+            <p className="text-[11px] font-extrabold uppercase tracking-[.16em] text-[#c6450a]">A LOOK AT OUR WORK</p>
+            <h2 className="mt-2 text-3xl font-bold md:text-4xl">Care that feels close to home</h2>
+            <p className="mt-3 text-sm leading-7 text-[#74685e]">
+              Explore photos from Day Night Elder Care and Home Nursing Care Services.
+            </p>
+            <div className="mt-6">
+              <ButtonLink to="/gallery">View gallery</ButtonLink>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-[9px] rotate-[1.5deg]">
+            {gallery.slice(0, 4).map((src, index) => (
+              <img
+                key={src}
+                className={`h-[105px] w-full rounded-[15px] border-[3px] border-white object-cover shadow-[0_8px_20px_#6b350e18] ${
+                  index === 1 ? "translate-y-[15px]" : index === 2 ? "-translate-y-[7px]" : ""
+                }`}
+                src={src}
+                alt={`Day Night Elder Care gallery ${index + 1}`}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Callout />
+    </main>
+  );
+}
+
+export default HomePage;
