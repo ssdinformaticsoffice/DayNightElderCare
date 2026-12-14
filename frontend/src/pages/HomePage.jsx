@@ -189,7 +189,7 @@ function HomePage() {
         <div className="reveal grid gap-8 rounded-[28px] bg-[#fff0e3] p-7 md:grid-cols-[.9fr_1.1fr] md:items-center md:p-10">
           <div>
             <p className="text-[11px] font-extrabold uppercase tracking-[.16em] text-[#c6450a]">A LOOK AT OUR WORK</p>
-            <h2 className="mt-2 text-3xl font-bold md:text-4xl">Care that feels close to home</h2>
+            <h2 className="mt-2 text-3xl font-bold md:text-4xl">Our Gallery</h2>
             <p className="mt-3 text-sm leading-7 text-[#74685e]">
               Explore photos from Day Night Elder Care and Home Nursing Care Services.
             </p>
@@ -198,13 +198,11 @@ function HomePage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-[9px] rotate-[1.5deg]">
-            {gallery.slice(0, 4).map((src, index) => (
+          <div className="grid grid-cols-2 gap-[9px] sm:grid-cols-3">
+            {gallery.slice(0, 6).map((src, index) => (
               <img
                 key={src}
-                className={`h-[105px] w-full rounded-[15px] border-[3px] border-white object-cover shadow-[0_8px_20px_#6b350e18] ${
-                  index === 1 ? "translate-y-[15px]" : index === 2 ? "-translate-y-[7px]" : ""
-                }`}
+                className="aspect-[4/3] w-full rounded-[15px] border-[3px] border-white object-cover shadow-[0_8px_20px_#6b350e18]"
                 src={src}
                 alt={`Day Night Elder Care gallery ${index + 1}`}
               />

@@ -6,8 +6,8 @@ function Hero({
   title,
   highlight,
   description,
-  image = "https://images.unsplash.com/photo-1758691462477-976f771224d8?fit=crop&w=1280&q=85&fm=png",
-  imageAlt = "Caregiver supporting a patient at home",
+  image = careHeroScenes[0].src,
+  imageAlt = careHeroScenes[0].alt,
   children,
 }) {
   const [backdropIndex, setBackdropIndex] = useState(0);

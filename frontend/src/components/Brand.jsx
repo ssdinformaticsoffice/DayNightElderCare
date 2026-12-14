@@ -14,10 +14,15 @@ function Brand({ footer = false }) {
       <img
         className={
           footer
-            ? "h-[58px] w-full object-contain object-left brightness-0 invert"
+            ? "h-[58px] w-full object-contain object-left [&[src$='.png']]:brightness-0 [&[src$='.png']]:invert"
             : "h-[42px] w-full object-contain object-left sm:h-[48px]"
         }
-        src="/site/logo.png"
+        src="/site/logo.webp"
+        onError={({ currentTarget }) => {
+          if (currentTarget.getAttribute("src") === "/site/logo.webp") {
+            currentTarget.src = "/site/logo.png";
+          }
+        }}
         alt="Day Night Elder Care & Home Nursing Care Services"
       />
     </Link>

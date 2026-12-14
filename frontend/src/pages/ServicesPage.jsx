@@ -1,9 +1,8 @@
-import { ArrowRight } from "lucide-react";
 import Callout from "../components/shared/Callout.jsx";
 import Hero from "../components/shared/Hero.jsx";
 import SectionTitle from "../components/shared/SectionTitle.jsx";
 import ServiceCard from "../components/ServiceCard.jsx";
-import { phone, phoneLink, services } from "../data/siteData.js";
+import { services } from "../data/siteData.js";
 
 function ServicesPage() {
   return (
@@ -13,24 +12,9 @@ function ServicesPage() {
         title="Home healthcare for"
         highlight="every need."
         description="Professional home nursing, patient care and diagnostic visit services, arranged around your family’s needs."
-        imageAlt="Doctor talking with an older patient at home"
       />
 
       <section className="mx-auto w-[calc(100%-32px)] max-w-[1180px] py-[50px] md:w-[calc(100%-40px)] md:py-[62px]">
-        <div className="reveal mb-[28px] flex flex-wrap items-start gap-[13px] rounded-[18px] border border-[#efe5dc] bg-white p-[13px] shadow-[0_8px_23px_#3c28150a] sm:flex-nowrap sm:items-center">
-          <img className="h-[44px] w-[44px] object-contain" src="/site/feature-icon.png" alt="Nursing care" />
-          <div>
-            <strong className="block text-[15px] font-bold">Professional home healthcare</strong>
-            <span className="mt-1 block text-[10px] text-[#786e66]">
-              Qualified nurses · Experienced caregivers · Home visit available
-            </span>
-          </div>
-          <a className="ml-[57px] flex items-center gap-2 text-[11px] font-extrabold text-[#c84e2b] sm:ml-auto" href={`tel:${phoneLink}`}>
-            Call {phone}
-            <ArrowRight size={15} />
-          </a>
-        </div>
-
         <SectionTitle
           kicker="OUR SERVICES"
           title="A range of professional home services"
