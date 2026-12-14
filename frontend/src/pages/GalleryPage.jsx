@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Image as ImageIcon, X } from "lucide-react";
 import Hero from "../components/shared/Hero.jsx";
 import SectionTitle from "../components/shared/SectionTitle.jsx";
-import { gallery } from "../data/siteData.js";
+import { careHeroScenes, gallery } from "../data/siteData.js";
 
 function GalleryPage() {
   const [selected, setSelected] = useState(null);
@@ -28,47 +28,41 @@ function GalleryPage() {
     <main>
       <Hero
         kicker="DAY NIGHT ELDER CARE"
-        title="A closer look at"
-        highlight="our work."
+        title="Our"
+        highlight="Gallery"
         description="Photos from Day Night Elder Care & Home Nursing Care Services in Lucknow."
-        image="https://images.unsplash.com/photo-1765896387387-0538bc9f997e?fit=crop&w=1280&q=85&fm=png"
-        imageAlt="Nurse smiling with an older patient in a care room"
+        image={careHeroScenes[1].src}
+        imageAlt={careHeroScenes[1].alt}
       />
 
       <section className="mx-auto w-[calc(100%-32px)] max-w-[1180px] py-[50px] md:w-[calc(100%-40px)] md:py-[62px]">
         <SectionTitle
-          kicker="OUR GALLERY"
-          title="Care, captured in moments"
+          kicker="Care in pictures"
+          title="Our Gallery"
           text="A collection of photos from our home nursing and elder care work."
           center
         />
 
-        <div className="grid grid-cols-2 grid-rows-[145px] gap-[9px] sm:grid-cols-3 md:grid-cols-4 md:auto-rows-[205px] md:gap-[14px]">
-          {gallery.map((src, index) => {
-            const featured = [1, 8, 13].includes(index + 1);
-
-            return (
-              <button
-                key={src}
-                className={`group relative overflow-hidden rounded-[18px] border-0 bg-[#eee] p-0 shadow-[0_10px_25px_#40210e12] ${
-                  featured ? "row-span-2" : ""
-                } ${[4, 11, 17].includes(index + 1) ? "md:col-span-2" : ""}`}
-                onClick={() => setSelected(index)}
-                aria-label={`Open gallery photo ${index + 1}`}
-              >
-                <img
-                  className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.07] group-hover:brightness-[.72]"
-                  src={src}
-                  alt={`Day Night Elder Care photo ${index + 1}`}
-                  loading="lazy"
-                />
-                <span className="absolute inset-0 flex items-center justify-center gap-2 text-white opacity-0 transition group-hover:opacity-100">
-                  <ImageIcon size={18} />
-                  <small className="text-[11px] font-extrabold">View photo</small>
-                </span>
-              </button>
-            );
-          })}
+        <div className="grid grid-cols-2 gap-[9px] sm:grid-cols-3 md:grid-cols-4 md:gap-[14px]">
+          {gallery.map((src, index) => (
+            <button
+              key={src}
+              className="group relative aspect-[4/3] w-full overflow-hidden rounded-[18px] border-0 bg-[#eee] p-0 shadow-[0_10px_25px_#40210e12]"
+              onClick={() => setSelected(index)}
+              aria-label={`Open gallery photo ${index + 1}`}
+            >
+              <img
+                className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.07] group-hover:brightness-[.72]"
+                src={src}
+                alt={`Day Night Elder Care photo ${index + 1}`}
+                loading="lazy"
+              />
+              <span className="absolute inset-0 flex items-center justify-center gap-2 text-white opacity-0 transition group-hover:opacity-100">
+                <ImageIcon size={18} />
+                <small className="text-[11px] font-extrabold">View photo</small>
+              </span>
+            </button>
+          ))}
         </div>
       </section>
 

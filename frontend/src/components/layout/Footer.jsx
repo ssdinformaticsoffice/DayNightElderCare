@@ -8,7 +8,7 @@ function Footer() {
     ["Home", "/"],
     ["Services", "/services"],
     ["Contact-us", "/contact"],
-    ["Gallery", "/gallery"],
+    ["Our Gallery", "/gallery"],
     ["About", "/about"],
   ];
 
@@ -72,6 +72,7 @@ function Footer() {
         <div className="mx-auto flex w-[calc(100%-40px)] max-w-[1180px] flex-col justify-between gap-2 py-4 text-[11px] text-white/55 sm:flex-row">
           <span>© 2026 Day Night Elder Care &amp; Home Nursing Care Services</span>
           <span>Care Today. Comfort Always.</span>
+          <span>Designed by <strong className="text-[#ffab71]">SSD Informatics</strong></span>
         </div>
       </div>
     </footer>
