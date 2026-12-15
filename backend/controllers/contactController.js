@@ -13,12 +13,12 @@ export const submitContact = async (req, res, next) => {
       });
     }
 
-    const { name, email, message } = req.body;
-
+   const { name, email, phone, message } = req.body;
     // Save enquiry in MongoDB
     const contact = await Contact.create({
       name,
       email,
+      phone,
       message,
     });
 
@@ -27,6 +27,7 @@ export const submitContact = async (req, res, next) => {
       await sendEmail({
         name: contact.name,
         email: contact.email,
+        phone: contact.phone,
         message: contact.message,
       });
     } catch (emailError) {

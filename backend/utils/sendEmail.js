@@ -25,7 +25,7 @@ const escapeHTML = (value) =>
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
 
-const sendEmail = async ({ name, email, message }) => {
+const sendEmail = async ({ name, email, phone, message }) => {
   const date = new Date().toLocaleString("en-IN", {
     timeZone: "Asia/Kolkata",
     dateStyle: "long",
@@ -49,6 +49,7 @@ const sendEmail = async ({ name, email, message }) => {
 
 Name: ${name}
 Email: ${email}
+Phone: +91 ${phone}
 Message: ${message}
 Received: ${date} IST`,
 
@@ -151,6 +152,19 @@ Received: ${date} IST`,
               text-decoration:none;">
                 ${escapeHTML(email)}
               </a>
+
+
+              <p style="font-size:11px;color:#db5b18;
+letter-spacing:1.5px;font-weight:bold;
+margin:20px 0 8px;">
+  PHONE NUMBER
+</p>
+
+<a href="tel:+91${phone}"
+style="font-size:16px;color:#202938;
+font-weight:bold;text-decoration:none;">
+  +91 ${escapeHTML(phone)}
+</a>
 
             </div>
 
