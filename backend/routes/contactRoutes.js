@@ -34,6 +34,15 @@ router.post(
       .isEmail()
       .withMessage("Please enter a valid email address."),
 
+
+    body("phone")
+      .isString()
+      .withMessage("Phone number is required.")
+      .bail()
+      .trim()
+      .matches(/^[6-9]\d{9}$/)
+      .withMessage("Please enter a valid 10-digit mobile number."),
+      
     body("message")
       .isString()
       .bail()

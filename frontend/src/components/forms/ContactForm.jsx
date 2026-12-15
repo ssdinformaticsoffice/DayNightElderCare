@@ -16,11 +16,16 @@ function ContactForm() {
     const data = {
       name: formData.get("name").trim(),
       email: formData.get("email").trim(),
+      phone: formData.get("phone").trim(),
       message: formData.get("message").trim(),
     };
 
     if (data.name.length < 2) {
       toast.error("Please enter a valid name.");
+      return;
+    }
+    if (!/^[6-9]\d{9}$/.test(data.phone)) {
+      toast.error("Please enter a valid 10-digit mobile number.");
       return;
     }
 
@@ -98,6 +103,30 @@ function ContactForm() {
         </label>
 
         <label className="grid gap-[7px] sm:col-span-2">
+  <span className="text-[10px] font-extrabold text-white/80">
+    Phone Number
+  </span>
+
+  <input
+    className="w-full rounded-[12px] border border-white/25
+    bg-white/10 px-[13px] py-[12px] text-[12px]
+    text-white outline-none placeholder:text-white/40
+    focus:border-[#fa9a62] focus:bg-white/16"
+    name="phone"
+    type="tel"
+    inputMode="numeric"
+    autoComplete="tel-national"
+    placeholder="Enter your 10-digit mobile number"
+    maxLength={10}
+    minLength={10}
+    onInput={(e) => {
+      e.target.value = e.target.value.replace(/\D/g, "");
+    }}
+    required
+  />
+</label>
+
+        <label className="grid gap-[7px] sm:col-span-2">
           <span className="text-[10px] font-extrabold text-white/80">Message</span>
           <textarea
             className="w-full rounded-[12px] border border-white/25 bg-white/10 px-[13px] py-[12px] text-[12px] text-white outline-none placeholder:text-white/40 focus:border-[#fa9a62] focus:bg-white/16"
@@ -109,10 +138,10 @@ function ContactForm() {
         </label>
       </div>
 
-     <button
-  type="submit"
-  disabled={loading}
-  className="mt-5 inline-flex min-h-[45px] items-center
+      <button
+        type="submit"
+        disabled={loading}
+        className="mt-5 inline-flex min-h-[45px] items-center
   justify-center gap-2.5 rounded-full
   bg-[linear-gradient(110deg,#cf392d,#f07824)]
   px-[21px] py-[12px] text-[12px] font-extrabold
@@ -120,19 +149,19 @@ function ContactForm() {
   transition-all duration-300
   hover:scale-[1.03]
   disabled:cursor-not-allowed disabled:opacity-70"
->
-  {loading ? (
-    <>
-      <LoaderCircle size={18} className="animate-spin" />
-      Sending...
-    </>
-  ) : (
-    <>
-      Send Message
-      <ArrowRight size={16} />
-    </>
-  )}
-</button>
+      >
+        {loading ? (
+          <>
+            <LoaderCircle size={18} className="animate-spin" />
+            Sending...
+          </>
+        ) : (
+          <>
+            Send Message
+            <ArrowRight size={16} />
+          </>
+        )}
+      </button>
     </form>
   );
 }

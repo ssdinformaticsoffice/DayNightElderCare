@@ -18,6 +18,13 @@ const contactSchema = new mongoose.Schema(
       maxlength: 254,
     },
 
+    phone: {
+      type: String,
+      required: [true, "Phone number is required"],
+      trim: true,
+      match: [/^[6-9]\d{9}$/, "Invalid phone number"],
+    },
+
     message: {
       type: String,
       required: [true, "Message is required"],
