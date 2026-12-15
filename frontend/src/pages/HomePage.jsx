@@ -163,26 +163,28 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="bg-[linear-gradient(110deg,#fff0e4,#ffdfc4)] text-[#22232a]">
-        <div className="mx-auto grid w-[calc(100%-32px)] max-w-[1180px] grid-cols-1 divide-y divide-[#22232a]/10 py-8 sm:grid-cols-3 sm:divide-x sm:divide-y-0 md:w-[calc(100%-40px)]">
+      <section aria-label="Care at a glance" className="bg-[linear-gradient(110deg,#fff0e4,#ffdfc4)] px-4 py-3 text-[#22232a] sm:py-8 lg:py-10">
+        <ul className="mx-auto grid max-w-[1180px] grid-cols-1 divide-y divide-[#22232a]/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {[
-            ["24/7", "Emergency Home Care", Clock3],
-            ["10+", "Professional Services", Stethoscope],
-            ["100%", "Patient Satisfaction", BadgeCheck],
-          ].map(([count, label, Icon]) => (
-            <div key={label} className="reveal grid grid-cols-[24px_auto] grid-rows-[auto_auto] items-center justify-center gap-x-3 px-5 py-[21px]">
-              <Icon size={24} className="row-span-2 text-[#ee6924]" />
-              <strong
-                className={count === "24/7" ? "text-[30px] font-bold" : "count-up text-[30px] font-bold"}
-                data-count={count === "24/7" ? undefined : count === "10+" ? 10 : 100}
-                data-suffix={count === "10+" ? "+" : "%"}
-              >
-                {count}
-              </strong>
-              <span className="col-start-2 text-[11px] text-[#70645b]">{label}</span>
-            </div>
+            { value: "24/7", label: "Home Care", icon: Clock3 },
+            { value: 10, suffix: "+", label: "Professional Services", icon: Stethoscope },
+            { value: 100, suffix: "%", label: "Patient Satisfaction", icon: BadgeCheck },
+          ].map(({ value, suffix, label, icon: Icon }) => (
+            <li key={label} className="reveal flex min-w-0 items-center justify-center gap-4 py-4 sm:flex-col sm:justify-start sm:gap-3 sm:px-2 sm:py-2 sm:text-center lg:flex-row lg:justify-center lg:gap-5 lg:text-left">
+              <Icon aria-hidden="true" className="size-7 shrink-0 text-[#ee6924] lg:size-8" />
+              <div className="w-44 min-w-0 sm:w-full lg:w-auto">
+                <strong
+                  className={`block text-3xl font-bold leading-tight tabular-nums lg:text-4xl ${suffix ? "count-up" : ""}`}
+                  data-count={suffix ? value : undefined}
+                  data-suffix={suffix}
+                >
+                  {value}{suffix}
+                </strong>
+                <span className="mt-1 block text-sm leading-5 text-[#62554c]">{label}</span>
+              </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       <section className="mx-auto w-[calc(100%-32px)] max-w-[1180px] py-[50px] md:w-[calc(100%-40px)] md:py-[62px]">

@@ -1,13 +1,65 @@
 import { useState } from "react";
-import { ArrowRight } from "lucide-react";
-import { phone } from "../../data/siteData.js";
+import { ArrowRight, LoaderCircle } from "lucide-react";
+import { toast } from "react-toastify";
 
 function ContactForm() {
-  const [sent, setSent] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    setSent(true);
+
+    if (loading) return;
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    const data = {
+      name: formData.get("name").trim(),
+      email: formData.get("email").trim(),
+      message: formData.get("message").trim(),
+    };
+
+    if (data.name.length < 2) {
+      toast.error("Please enter a valid name.");
+      return;
+    }
+
+    if (data.message.length < 10) {
+      toast.error("Message must contain at least 10 characters.");
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      const response = await fetch(
+        `${import.meta.env.VITE_API_URL}/contact`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(data),
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        toast.error(result.message || "Submission failed.");
+        return;
+      }
+
+      toast.success("Thank you! Our team will contact you shortly.");
+
+      form.reset();
+
+    } catch (error) {
+      console.error(error);
+      toast.error("Unable to connect to the server. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -57,20 +109,30 @@ function ContactForm() {
         </label>
       </div>
 
-      <button
-        className="mt-5 inline-flex min-h-[45px] items-center justify-center gap-2.5 rounded-full bg-[linear-gradient(110deg,#cf392d,#f07824)] px-[21px] text-[12px] font-extrabold text-white shadow-[0_8px_20px_#d754272d]"
-        type="submit"
-      >
-        Send Message
-        <ArrowRight size={16} />
-      </button>
-
-      {sent && (
-        <p className="mt-3 text-xs text-amber-200">
-          Thanks. To submit your enquiry, please call {phone}; this front-end form needs the site’s
-          message service connected.
-        </p>
-      )}
+     <button
+  type="submit"
+  disabled={loading}
+  className="mt-5 inline-flex min-h-[45px] items-center
+  justify-center gap-2.5 rounded-full
+  bg-[linear-gradient(110deg,#cf392d,#f07824)]
+  px-[21px] py-[12px] text-[12px] font-extrabold
+  text-white shadow-[0_8px_20px_#d754272d]
+  transition-all duration-300
+  hover:scale-[1.03]
+  disabled:cursor-not-allowed disabled:opacity-70"
+>
+  {loading ? (
+    <>
+      <LoaderCircle size={18} className="animate-spin" />
+      Sending...
+    </>
+  ) : (
+    <>
+      Send Message
+      <ArrowRight size={16} />
+    </>
+  )}
+</button>
     </form>
   );
 }
