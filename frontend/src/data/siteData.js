@@ -22,7 +22,7 @@ export const services = [
   { name: 'Elder Care', image: '/site/services/elderly-care-service.webp', icon: HeartHandshake, text: 'Companionship and everyday assistance that supports comfort and dignity for older adults.' },
   { name: 'Doctor visit', image: '/site/services/doctor-on-call-visit.jpg', icon: UserRound, text: 'Doctor home visit support for patients who need a medical consultation at home.' },
   { name: 'X-ray', image: '/site/services/x-ray.jfif', icon: Activity, text: 'At-home X-ray service coordination for convenient diagnostic support.' },
-  { name: 'ECG', image: '/site/services/nursing-care.jpg', icon: HeartPulse, text: 'Home ECG service support to make diagnostic care more accessible.' },
+  { name: 'ECG', image: '/site/services/ECG.jpg', icon: HeartPulse, text: 'Home ECG service support to make diagnostic care more accessible.' },
 ];
 
 export const gallery = [
