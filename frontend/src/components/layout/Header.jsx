@@ -29,8 +29,8 @@ function Header() {
           <div className="flex shrink-0 items-center gap-1.5" aria-label="Social media links">
             <span className="mr-1 hidden text-white/80 sm:inline">Follow Us :-</span>
             <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook" className="grid h-7 w-7 place-items-center rounded-full border border-white/15 text-white/80 transition hover:border-[#ff9a4b] hover:text-[#ff9a4b]"><Facebook size={13} /></a>
-            <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram" className="grid h-7 w-7 place-items-center rounded-full border border-white/15 text-white/80 transition hover:border-[#ff9a4b] hover:text-[#ff9a4b]"><Instagram size={13} /></a>
-            <a href="https://www.youtube.com/" target="_blank" rel="noreferrer" aria-label="YouTube" className="grid h-7 w-7 place-items-center rounded-full border border-white/15 text-white/80 transition hover:border-[#ff9a4b] hover:text-[#ff9a4b]"><Youtube size={13} /></a>
+            <a href="https://www.instagram.com/daynighteldercare?utm_source=qr&avpt=MXVtOGJmaTZtdW90aw%3D%3D" target="_blank" rel="noreferrer" aria-label="Instagram" className="grid h-7 w-7 place-items-center rounded-full border border-white/15 text-white/80 transition hover:border-[#ff9a4b] hover:text-[#ff9a4b]"><Instagram size={13} /></a>
+            <a href="https://youtube.com/@daynighteldercare?si=oPI-jT-uzrT0sLQn" target="_blank" rel="noreferrer" aria-label="YouTube" className="grid h-7 w-7 place-items-center rounded-full border border-white/15 text-white/80 transition hover:border-[#ff9a4b] hover:text-[#ff9a4b]"><Youtube size={13} /></a>
           </div>
         </div>
       </div>
