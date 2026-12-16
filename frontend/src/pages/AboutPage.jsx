@@ -8,7 +8,7 @@ function AboutPage() {
     <main>
       <Hero
         kicker="PROFESSIONAL HOME HEALTHCARE"
-        title="Day Night Elder Care &"
+        title="DayNight ElderCare &"
         highlight="Home Nursing Care Services"
         description="Caring for elderly family members requires patience, attention, and consistent support. We’re here to help families in Lucknow."
         image="/site/services/patient-caretaker.webp"
@@ -40,7 +40,7 @@ function AboutPage() {
               Comfort, dignity, and dependable support
             </h2>
             <p className="mt-4 text-sm leading-6 text-[#70665e]">
-              DayNight Elder Care offers dependable elder care services in Lucknow to help senior
+              DayNight ElderCare offers dependable elder care services in Lucknow to help senior
               citizens maintain a comfortable and dignified lifestyle at home. Our caregivers provide
               companionship, assistance with routine activities, mobility support, personal hygiene,
               meal assistance, and general supervision while keeping the family’s requirements in mind.

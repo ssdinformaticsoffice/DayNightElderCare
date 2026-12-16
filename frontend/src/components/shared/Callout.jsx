@@ -13,7 +13,7 @@ function Callout() {
             Need care at home? We’re here to help.
           </h2>
           <p className="text-[12px] text-[#fff1e8]">
-            Talk with Day Night Elder Care about home nursing and home visit
+            Talk with Day Night Elder  Care about home nursing and home visit
             services in Lucknow.
           </p>
         </div>

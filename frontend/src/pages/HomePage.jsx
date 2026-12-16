@@ -46,9 +46,9 @@ function HomePage() {
               PROFESSIONAL HOME HEALTHCARE
             </p>
 
-            <h1 className="page-enter mt-4 text-[clamp(2.25rem,11vw,3.3rem)] font-bold leading-[1] tracking-[-.045em] text-white md:text-[clamp(2.45rem,5vw,4.5rem)]">
-              Day Night Elder{" "}
-              <span className="text-[#ff914b]">Care &amp; Home</span> Nursing
+            <h1 className="page-enter mt-4 text-3xl font-bold leading-[1.2] tracking-[-.045em] text-white md:text-6xl">
+              DayNight Elder{""}
+              <span className="text-[#ff914b]">Care <br />&amp; Home</span> Nursing
             </h1>
 
             <p className="page-enter mt-4 max-w-xl text-sm leading-7 text-[#f3f5f7] md:text-base">
@@ -110,7 +110,7 @@ function HomePage() {
         <SectionTitle
           kicker="OUR SERVICES"
           title={<>Professional care, <em className="not-italic text-[#f35c12]">at home</em></>}
-          text="From nursing care to home diagnostics, explore the services Day Night Elder Care offers in Lucknow."
+          text="From nursing care to home diagnostics, explore the services DayNight ElderCare offers in Lucknow."
           center
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -143,7 +143,7 @@ function HomePage() {
               We’re here to care for you
             </h2>
             <p className="mt-4 text-sm leading-7 text-[#f1d3bb]">
-              Day Night Elder Care &amp; Home Nursing Care Services is dedicated to providing
+              DayNight ElderCare &amp; Home Nursing Care Services is dedicated to providing
               professional and compassionate healthcare at the comfort of your home.
             </p>
 
@@ -193,7 +193,7 @@ function HomePage() {
             <p className="text-[11px] font-extrabold uppercase tracking-[.16em] text-[#c6450a]">A LOOK AT OUR WORK</p>
             <h2 className="mt-2 text-3xl font-bold md:text-4xl">Our Gallery</h2>
             <p className="mt-3 text-sm leading-7 text-[#74685e]">
-              Explore photos from Day Night Elder Care and Home Nursing Care Services.
+              Explore photos from DayNight ElderCare and Home Nursing Care Services.
             </p>
             <div className="mt-6">
               <ButtonLink to="/gallery">View gallery</ButtonLink>

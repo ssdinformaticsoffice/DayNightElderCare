@@ -20,7 +20,7 @@ function Footer() {
         <div>
           <Brand footer />
           <p className="mt-5 max-w-sm text-sm leading-7 text-white/65">
-            Day Night Elder Care &amp; Home Nursing Care Services is dedicated to professional
+            DayNight ElderCare &amp; Home Nursing Care Services is dedicated to professional
             and compassionate healthcare in the comfort of your home.
           </p>
 

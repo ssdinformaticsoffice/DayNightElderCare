@@ -8,7 +8,7 @@ function ServicesPage() {
   return (
     <main>
       <Hero
-        kicker="DAY NIGHT ELDER CARE · LUCKNOW"
+        kicker="DAYNIGHT ELDERCARE · LUCKNOW"
         title="Home healthcare for"
         highlight="every need."
         description="Professional home nursing, patient care and diagnostic visit services, arranged around your family’s needs."
