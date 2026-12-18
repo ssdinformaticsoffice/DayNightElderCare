@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   BadgeCheck,
   Check,
   Clock3,
+  LayoutGrid,
+  ScanLine,
   ShieldCheck,
   Star,
   Stethoscope,
@@ -12,10 +15,18 @@ import ButtonLink from "../components/shared/ButtonLink.jsx";
 import Callout from "../components/shared/Callout.jsx";
 import SectionTitle from "../components/shared/SectionTitle.jsx";
 import ServiceCard from "../components/ServiceCard.jsx";
-import { careHeroScenes, gallery, services } from "../data/siteData.js";
+import { careHeroScenes, galleryAlt, gallery, services } from "../data/siteData.js";
+
+const serviceFilters = [{ name: null, icon: LayoutGrid }, ...services];
 
 function HomePage() {
   const [heroPhotoIndex, setHeroPhotoIndex] = useState(0);
+  const [selectedService, setSelectedService] = useState(null);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => cancelAnimationFrame(frame);
+  }, [selectedService]);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -113,8 +124,24 @@ function HomePage() {
           text="From nursing care to home diagnostics, explore the services DayNight ElderCare offers in Lucknow."
           center
         />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((service, index) => (
+        <div role="group" aria-label="Filter services" className="mx-auto mb-6 grid max-w-[810px] grid-cols-2 gap-2 min-[820px]:grid-cols-5">
+          {serviceFilters.map(({ name, icon: Icon }) => (
+            <button
+              key={name ?? "all"}
+              type="button"
+              aria-pressed={selectedService === name}
+              onClick={() => setSelectedService(name)}
+              className="group flex min-h-11 items-center gap-2 rounded-xl border border-[#d9dfe6] bg-gradient-to-b from-[#f5f7fa] to-[#e9edf2] px-2 py-1.5 text-left text-[#202938] shadow-[0_2px_4px_#17203308] aria-pressed:bg-none transition duration-200 hover:border-[#f8ad7c] hover:shadow-[0_5px_14px_#db581313] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 aria-pressed:border-[#202938] aria-pressed:bg-[#202938] aria-pressed:text-white aria-pressed:shadow-[0_6px_14px_#17203330] motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none min-[820px]:min-h-10"
+            >
+              <span className="grid size-6.5 shrink-0 place-items-center rounded-lg bg-[#fff4eb] text-[#da5211] transition-colors group-hover:bg-[#ffe1cc] group-aria-pressed:bg-[#f3651b] group-aria-pressed:text-white">
+                {name === "X-ray" ? <ScanLine size={15} aria-hidden /> : <Icon size={15} aria-hidden />}
+              </span>
+              <span className="text-[13px] leading-tight font-bold">{name ?? "All Services"}</span>
+            </button>
+          ))}
+        </div>
+        <div className={selectedService ? "mx-auto grid max-w-[400px]" : "grid gap-4 sm:grid-cols-2 lg:grid-cols-3"}>
+          {services.filter(({ name }) => !selectedService || name === selectedService).map((service, index) => (
             <ServiceCard key={service.name} service={service} index={index} compact />
           ))}
         </div>
@@ -206,7 +233,7 @@ function HomePage() {
                 key={src}
                 className="aspect-[4/3] w-full rounded-[15px] border-[3px] border-white object-cover shadow-[0_8px_20px_#6b350e18]"
                 src={src}
-                alt={`Day Night Elder Care gallery ${index + 1}`}
+                alt={galleryAlt(index)}
               />
             ))}
           </div>

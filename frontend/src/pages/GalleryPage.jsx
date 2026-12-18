@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Image as ImageIcon, X } from "lucide-react";
 import Hero from "../components/shared/Hero.jsx";
 import SectionTitle from "../components/shared/SectionTitle.jsx";
-import { careHeroScenes, gallery } from "../data/siteData.js";
+import { careHeroScenes, galleryAlt, gallery } from "../data/siteData.js";
 
 function GalleryPage() {
   const [selected, setSelected] = useState(null);
@@ -54,7 +54,7 @@ function GalleryPage() {
               <img
                 className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.07] group-hover:brightness-[.72]"
                 src={src}
-                alt={`Day Night Elder Care photo ${index + 1}`}
+                alt={galleryAlt(index)}
                 loading="lazy"
               />
               <span className="absolute inset-0 flex items-center justify-center gap-2 text-white opacity-0 transition group-hover:opacity-100">
@@ -96,7 +96,7 @@ function GalleryPage() {
           <img
             className="max-h-[86vh] max-w-[92vw] rounded-[14px] object-contain shadow-[0_25px_80px_#0008] sm:max-w-[82vw]"
             src={gallery[selected]}
-            alt={`Day Night Elder Care photo ${selected + 1}`}
+            alt={galleryAlt(selected)}
             onClick={(event) => event.stopPropagation()}
           />
 

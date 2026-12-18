@@ -1,8 +1,10 @@
+import { ToastContainer } from 'react-toastify';
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Route, Routes, useLocation } from "react-router";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { phoneLink } from "./data/siteData.js";
+import Seo from './Seo.jsx';
 import Footer from "./components/layout/Footer.jsx";
 import Header from "./components/layout/Header.jsx";
 import AboutPage from "./pages/AboutPage.jsx";
@@ -90,6 +92,7 @@ function App() {
 
   return (
     <div ref={pageRef} className="min-h-screen bg-[#fffaf5] text-[#211c19]">
+       <Seo path={location.pathname.toLowerCase().replace(/\/+$/, '') || '/'} />
       <Header />
       <Routes>
         <Route path="/" element={<HomePage />} />
@@ -97,9 +100,19 @@ function App() {
         <Route path="/services" element={<ServicesPage />} />
         <Route path="/gallery" element={<GalleryPage />} />
         <Route path="/contact" element={<ContactPage />} />
-        <Route path="*" element={<HomePage />} />
+        <Route path="*" element={<main className="py-40 text-center"><h1 className="text-3xl font-bold">Page not found</h1><a href="/" className="underline">Return home</a></main>} />
       </Routes>
       <Footer />
+      <ToastContainer
+        position="top-right"
+        autoClose={3000}
+        hideProgressBar={false}
+        newestOnTop
+        closeOnClick
+        pauseOnHover
+        draggable
+        theme="light"
+      />
       <a
         href={`https://wa.me/${phoneLink.replace(/\D/g, "")}`}
         target="_blank"

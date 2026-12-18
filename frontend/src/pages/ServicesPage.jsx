@@ -8,7 +8,7 @@ function ServicesPage() {
   return (
     <main>
       <Hero
-        kicker="DAYNIGHT ELDERCARE · LUCKNOW"
+        kicker="DAYNIGHT ELDERCARE | LUCKNOW"
         title="Home healthcare for"
         highlight="every need."
         description="Professional home nursing, patient care and diagnostic visit services, arranged around your family’s needs."
@@ -18,7 +18,7 @@ function ServicesPage() {
         <SectionTitle
           kicker="OUR SERVICES"
           title="A range of professional home services"
-          text="Day Night Elder Care provides 10+ professional services, with home visits available across Lucknow."
+          text="Explore nursing, personal care and diagnostic visits available at home across Lucknow."
           center
         />
 

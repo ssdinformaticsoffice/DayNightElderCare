@@ -35,3 +35,16 @@ export const gallery = [
   ...[1, 2, 3, 4, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20, 21, 23, 24, 25]
     .map((n) => `/site/gallery/${String(n).padStart(2, '0')}.jpeg`),
 ];
+
+const galleryDescriptions = [
+  "Skin treatment during a patient care visit",
+  "Clinical care team",
+  "Caregiver checking a patient’s pulse",
+  "Surgical team during a procedure",
+  "Bedside support for a patient",
+  "Doctor from the care team",
+];
+
+export function galleryAlt(index) {
+  return galleryDescriptions[index] || "DayNight ElderCare gallery photo " + (index + 1);
+}
