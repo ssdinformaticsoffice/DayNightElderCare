@@ -5,24 +5,24 @@ export const origin = (
 ).replace(/\/+$/, "");
 export const pages = {
   "/": [
-    "Elder Care & Home Nursing in Lucknow | DayNight ElderCare",
-    "Arrange home nursing, elder care and patient support in Lucknow. Explore care options for your family and contact DayNight ElderCare to plan a home visit.",
+    "Home Nursing & Elder Care in Lucknow | DayNight ElderCare",
+    "Trusted home nursing and elderly care in Lucknow. DayNight ElderCare provides compassionate patient support and professional healthcare services at home.",
   ],
   "/about": [
-    "About DayNight ElderCare | Home Care in Lucknow",
-    "Learn how DayNight ElderCare supports older adults, patients recovering at home and their families with nursing and personal care in Lucknow.",
+    "About DayNight ElderCare | Home Healthcare in Lucknow",
+    "Learn about DayNight ElderCare and our commitment to supporting seniors, patients recovering at home and families with compassionate home healthcare in Lucknow.",
   ],
   "/services": [
     "Home Nursing, Physiotherapy & Doctor Visits in Lucknow",
-    "Explore home care services in Lucknow, including patient care, baby care, injections, physiotherapy, doctor visits, ECG and X-ray appointments.",
+    "Explore home healthcare services in Lucknow, including nursing care, elderly care, baby care, injections, physiotherapy, doctor visits, ECG and X-ray services.",
   ],
   "/gallery": [
     "Home Nursing & Elder Care Gallery | DayNight ElderCare",
-    "Browse photos from DayNight ElderCare in Lucknow, including bedside support, patient care and the team behind our home nursing services.",
+    "Explore DayNight ElderCare's gallery featuring home nursing, patient care, elderly support and our healthcare team serving families in Lucknow.",
   ],
   "/contact": [
     "Contact DayNight ElderCare | Home Care in Lucknow",
-    "Call +91 9935963221 or send an enquiry about home nursing and elder care in Lucknow. Find our office near Medanta Hospital on Hariharpur Power House Road.",
+    "Contact DayNight ElderCare at +91 9935963221 for home nursing and elderly care in Lucknow. Enquire about home visits and healthcare support near Medanta Hospital.",
   ],
 };
 

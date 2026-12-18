@@ -63,9 +63,10 @@ function HomePage() {
             </h1>
 
             <p className="page-enter mt-4 max-w-xl text-sm leading-7 text-[#f3f5f7] md:text-base">
-              Best Home Nursing Care Services in Lucknow. Professional, compassionate care for
-              seniors, patients recovering at home, and families who need dependable healthcare
-              support.
+              DayNight ElderCare provides professional home nursing care services
+              in Lucknow, with compassionate support for senior citizens,
+              patients recovering at home, and families who need dependable
+              healthcare assistance.
             </p>
 
             <div className="page-enter mt-6 flex flex-wrap gap-3">
@@ -120,8 +121,21 @@ function HomePage() {
       <section id="services" className="mx-auto w-[calc(100%-32px)] max-w-[1180px] py-[50px] md:w-[calc(100%-40px)] md:py-[62px]">
         <SectionTitle
           kicker="OUR SERVICES"
-          title={<>Professional care, <em className="not-italic text-[#f35c12]">at home</em></>}
-          text="From nursing care to home diagnostics, explore the services DayNight ElderCare offers in Lucknow."
+          title={
+            <>
+              Complete Care,{" "}
+              <em className="not-italic text-[#f35c12]">
+                Right at Your Home
+              </em>
+            </>
+          }
+          text={
+            <span data-nosnippet>
+              From expert nursing and elderly care to diagnostic services,
+              we bring trusted healthcare and compassionate support
+              right to your doorstep in Lucknow.
+            </span>
+          }
           center
         />
         <div role="group" aria-label="Filter services" className="mx-auto mb-6 grid max-w-[810px] grid-cols-2 gap-2 min-[820px]:grid-cols-5">
