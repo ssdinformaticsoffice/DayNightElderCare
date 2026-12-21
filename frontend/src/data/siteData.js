@@ -19,10 +19,10 @@ export const services = [
   { name: 'Physiotherapy', image: '/site/services/physiotherapy.png', icon: Activity, text: 'Physiotherapy support at home to help patients work toward comfortable movement and recovery.' },
   { name: 'Injection visit', image: '/site/services/injection-administration.jpg', icon: Syringe, text: 'Convenient home visits for injection assistance, arranged around the patients care plan.' },
   { name: 'Baby Care', image: '/site/services/baby-care.jfif', icon: Baby, text: 'Attentive baby care at home, with practical support for families and little ones.' },
-  { name: 'Elder Care', image: '/site/services/elderly-care-service.webp', icon: HeartHandshake, text: 'Companionship and everyday assistance that supports comfort and dignity for older adults.' },
   { name: 'Doctor visit', image: '/site/services/doctor-on-call-visit.jpg', icon: UserRound, text: 'Doctor home visit support for patients who need a medical consultation at home.' },
   { name: 'X-ray', image: '/site/services/x-ray.jfif', icon: Activity, text: 'At-home X-ray service coordination for convenient diagnostic support.' },
   { name: 'ECG', image: '/site/services/ECG.jpg', icon: HeartPulse, text: 'Home ECG service support to make diagnostic care more accessible.' },
+  { name: 'Senior Citizen', image: '/site/services/elderly-care-service.webp', icon: HeartHandshake, text: 'Companionship and everyday assistance that supports comfort and dignity for senior citizen.' },
 ];
 
 export const gallery = [

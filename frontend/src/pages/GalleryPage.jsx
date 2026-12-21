@@ -28,9 +28,9 @@ function GalleryPage() {
     <main>
       <Hero
         kicker="DAY NIGHT ELDER CARE"
-        title="Our"
-        highlight="Gallery"
-        description="Photos from Day Night Elder Care & Home Nursing Care Services in Lucknow."
+        title="Moments of Care"
+        highlight="& Compassion"
+        description="Explore our gallery showcasing compassionate elder care and professional home nursing services. Every picture reflects our dedication to providing comfort, support, and happiness to seniors."
         image={careHeroScenes[1].src}
         imageAlt={careHeroScenes[1].alt}
       />
@@ -39,7 +39,8 @@ function GalleryPage() {
         <SectionTitle
           kicker="Care in pictures"
           title="Our Gallery"
-          text="A collection of photos from our home nursing and elder care work."
+          text="A glimpse of our compassionate home nursing and elder care services.
+                Dedicated to providing comfort, personalized support, and quality care to every senior at home."
           center
         />
 

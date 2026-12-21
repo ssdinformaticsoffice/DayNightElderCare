@@ -39,18 +39,18 @@ function AboutPage() {
             <h2 className="mt-3 text-2xl font-bold leading-tight md:text-2xl">
               Comfort, dignity, and dependable support
             </h2>
-            <p className="mt-4 text-sm leading-6 text-[#70665e]">
+            <p className="mt-4 text-sm leading-6 text-[#70665e] text-justify">
               DayNight ElderCare offers dependable elder care services in Lucknow to help senior
               citizens maintain a comfortable and dignified lifestyle at home. Our caregivers provide
               companionship, assistance with routine activities, mobility support, personal hygiene,
               meal assistance, and general supervision while keeping the family’s requirements in mind.
             </p>
-            <p className="mt-4 text-sm leading-6 text-[#70665e]">
+            <p className="mt-4 text-sm leading-6 text-[#70665e] text-justify">
               We offer personalized nursing and caregiving solutions for patients of all ages, with
               safety, comfort, and quality care at the heart of our approach.
             </p>
 
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            <div className="mt-6 grid gap-3 grid-cols-2">
               {["24/7 Home Care", "Qualified Nurses", "Affordable Service", "Experienced Caregivers"].map((item) => (
                 <div key={item} className="flex items-center gap-[9px] text-[11px] font-bold text-[#51463d]">
                   <Check size={16} className="stroke-[3] text-[#c95731]" />

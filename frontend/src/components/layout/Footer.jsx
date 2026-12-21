@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import Brand from "../Brand.jsx";
 import { address, email, phone, phoneLink } from "../../data/siteData.js";
+import { ChevronRight, Facebook, Instagram, Youtube, X } from "lucide-react";
 
 function Footer() {
   const quickLinks = [
@@ -16,13 +17,19 @@ function Footer() {
 
   return (
     <footer className="bg-[linear-gradient(110deg,#182132,#111725)] text-white">
-      <div className="mx-auto grid w-[calc(100%-40px)] max-w-[1180px] gap-10 py-12 md:grid-cols-[1.2fr_.8fr_1fr] md:py-14">
+      <div className="mx-auto grid w-[calc(100%-40px)] max-w-[1180px] gap-10 py-10 md:grid-cols-[1.2fr_.8fr_1fr] md:py-14">
         <div>
           <Brand footer />
-          <p className="mt-5 max-w-sm text-sm leading-7 text-white/65">
-            DayNight ElderCare &amp; Home Nursing Care Services is dedicated to professional
-            and compassionate healthcare in the comfort of your home.
+          <p className="mt-5 max-w-sm text-sm leading-6 text-white/65 text-justify">
+            DayNight ElderCare provides trusted home nursing, elderly care and patient care services in Lucknow. We are dedicated to delivering professional, compassionate and reliable healthcare right at your doorstep.
           </p>
+
+          <div className="flex shrink-0 items-center gap-3 mt-4" aria-label="Social media links">
+            <span className="mr-1 text-white/80">Follow Us :-</span>
+            <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook" className="grid h-8 w-8 place-items-center rounded-full border border-white/15 text-white/80 transition hover:border-[#ff9a4b] hover:text-[#ff9a4b]"><Facebook size={16} /></a>
+            <a href="https://www.instagram.com/daynighteldercare?utm_source=qr&avpt=MXVtOGJmaTZtdW90aw%3D%3D" target="_blank" rel="noreferrer" aria-label="Instagram" className="grid h-8 w-8 place-items-center rounded-full border border-white/15 text-white/80 transition hover:border-[#ff9a4b] hover:text-[#ff9a4b]"><Instagram size={16} /></a>
+            <a href="https://youtube.com/@daynighteldercare?si=oPI-jT-uzrT0sLQn" target="_blank" rel="noreferrer" aria-label="YouTube" className="grid h-8 w-8 place-items-center rounded-full border border-white/15 text-white/80 transition hover:border-[#ff9a4b] hover:text-[#ff9a4b]"><Youtube size={16} /></a>
+          </div>
 
         </div>
 

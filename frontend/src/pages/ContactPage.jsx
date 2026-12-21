@@ -9,9 +9,9 @@ function ContactPage() {
     <main>
       <Hero
         kicker="WE’RE HERE TO HELP"
-        title="Contact Day Night"
-        highlight="Elder Care."
-        description="Get in touch to discuss professional home nursing care and home visits in Lucknow."
+        title="Contact DayNight"
+        highlight="ElderCare."
+        description="Get in touch with our team for reliable home nursing and elder care services. We're here to answer your questions and provide the care your loved ones deserve."
         image="/site/services/doctor-on-call-visit.jpg"
         imageAlt="Healthcare professional ready to help"
       />
