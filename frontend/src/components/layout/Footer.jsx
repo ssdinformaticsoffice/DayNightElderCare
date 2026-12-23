@@ -65,14 +65,35 @@ function Footer() {
                 </strong>
               </span>
             </div>
-            <a className="flex items-center gap-3 text-[12px] text-white/65 transition hover:text-[#ffab71]" href={`mailto:${email}`}>
-              <span className="grid h-10 w-10 flex-none place-items-center rounded-[13px] bg-white/10 text-[#ff9a58]"><Mail size={15} /></span>
-              <span className="min-w-0"><small className="block text-[11px] font-bold uppercase tracking-[.12em] text-white/45">Email</small><strong className="mt-1 block break-all text-[13px] text-white">{email}</strong></span>
-            </a>
-            <a className="flex items-center gap-3 text-[12px] text-white/65 transition hover:text-[#ffab71]" href={`tel:${phoneLink}`}>
-              <span className="grid h-10 w-10 flex-none place-items-center rounded-[13px] bg-white/10 text-[#ff9a58]"><Phone size={15} /></span>
-              <span><small className="block text-[11px] font-bold uppercase tracking-[.12em] text-white/45">Phone</small><strong className="mt-1 block text-[13px] text-white">{phone}</strong></span>
-            </a>
+            <div className="flex items-center gap-3 text-[12px] text-white/65">
+  <span className="grid h-10 w-10 flex-none place-items-center rounded-[13px] bg-white/10 text-[#ff9a58]">
+    <Phone size={15} />
+  </span>
+
+  <div className="min-w-0">
+    <small className="block text-[11px] font-bold uppercase tracking-[.12em] text-white/45">
+      Phone
+    </small>
+
+    <div className="mt-1 flex flex-wrap items-center gap-2 text-[13px] font-bold text-white">
+      <a
+        href={`tel:${phoneLink}`}
+        className="whitespace-nowrap transition hover:text-[#ffab71]"
+      >
+        {phone}
+      </a>
+
+      <span className="text-white/40">|</span>
+
+      <a
+        href="tel:+919517020212"
+        className="whitespace-nowrap transition hover:text-[#ffab71]"
+      >
+        +91 9517020212
+      </a>
+    </div>
+  </div>
+</div>
           </div>
         </div>
       </div>
