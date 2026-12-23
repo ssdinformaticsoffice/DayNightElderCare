@@ -14,15 +14,15 @@ export const careHeroScenes = [
 ];
 
 export const services = [
-  { name: 'Nursing care', image: '/site/services/nursing-care.jpg', icon: Stethoscope, text: 'Professional home nursing care for people who need reliable healthcare support in familiar surroundings.' },
-  { name: 'Patient Care', image: '/site/services/patient-care.jpg', icon: HeartPulse, text: 'Personalized support for patients and families, planned around day-to-day care needs.' },
-  { name: 'Physiotherapy', image: '/site/services/physiotherapy.png', icon: Activity, text: 'Physiotherapy support at home to help patients work toward comfortable movement and recovery.' },
-  { name: 'Injection visit', image: '/site/services/injection-administration.jpg', icon: Syringe, text: 'Convenient home visits for injection assistance, arranged around the patients care plan.' },
-  { name: 'Baby Care', image: '/site/services/baby-care.jfif', icon: Baby, text: 'Attentive baby care at home, with practical support for families and little ones.' },
-  { name: 'Doctor visit', image: '/site/services/doctor-on-call-visit.jpg', icon: UserRound, text: 'Doctor home visit support for patients who need a medical consultation at home.' },
-  { name: 'X-ray', image: '/site/services/x-ray.jfif', icon: Activity, text: 'At-home X-ray service coordination for convenient diagnostic support.' },
-  { name: 'ECG', image: '/site/services/ECG.jpg', icon: HeartPulse, text: 'Home ECG service support to make diagnostic care more accessible.' },
-  { name: 'Senior Citizen', image: '/site/services/elderly-care-service.webp', icon: HeartHandshake, text: 'Companionship and everyday assistance that supports comfort and dignity for senior citizen.' },
+  { name: 'Nursing care at Home', image: '/site/services/nursing-care.jpg', icon: Stethoscope, text: 'Professional home nursing care for people who need reliable healthcare support in familiar surroundings.' },
+  { name: 'Elder Care at Home', image: '/site/services/patient-care.jpg', icon: HeartPulse, text: 'Compassionate and personalized care to help seniors live safely, comfortably, and independently at home.' },
+  { name: 'Physiotherapy at Home', image: '/site/services/physiotherapy.png', icon: Activity, text: 'Physiotherapy support at home to help patients work toward comfortable movement and recovery.' },
+  { name: 'Injection on Call', image: '/site/services/injection-administration.jpg', icon: Syringe, text: 'Convenient home visits for injection assistance, arranged around the patients care plan.' },
+  { name: 'Baby Care & Mother Care at Home', image: '/site/services/baby-care.jfif', icon: Baby, text: 'Attentive baby care at home, with practical support for families and little ones.' },
+  { name: 'Male & Female Caretaker at Home', image: '/site/services/doctor-on-call-visit.jpg', icon: UserRound, text: 'Trained male and female caretakers providing personalized assistance, daily care, and companionship at home.' },
+  // { name: 'X-ray', image: '/site/services/x-ray.jfif', icon: Activity, text: 'At-home X-ray service coordination for convenient diagnostic support.' },
+  { name: 'Medical Equipment on Rent', image: '/site/services/ECG.jpg', icon: HeartPulse, text: 'Medical equipment rental services to make quality healthcare more accessible and affordable at home.' },
+  { name: 'Senior Citizen at Home', image: '/site/services/elderly-care-service.webp', icon: HeartHandshake, text: 'Companionship and everyday assistance that supports comfort and dignity for senior citizen.' },
 ];
 
 export const gallery = [
