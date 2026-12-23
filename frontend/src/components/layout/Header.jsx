@@ -15,10 +15,25 @@ function Header() {
       <div className="relative z-[45] bg-[linear-gradient(100deg,#151b29,#232b3a)]">
         <div className="mx-auto flex min-h-[38px] w-[calc(100%-24px)] max-w-[1180px] items-center justify-between gap-2 py-1.5 text-[10px] font-semibold text-white sm:w-[calc(100%-40px)] sm:text-[11px]">
           <div className="flex min-w-0 items-center gap-3 sm:gap-5">
-            <a href={`tel:${phoneLink}`} className="flex items-center gap-1.5 whitespace-nowrap">
-              <Phone size={13} className="shrink-0 text-[#ff9a4b]" />
-              <span className="hidden sm:inline">{phone}</span>
-            </a>
+            <div className="flex items-center gap-2 whitespace-nowrap">
+  <Phone size={13} className="shrink-0 text-[#ff9a4b]" />
+
+  <a
+    href={`tel:${phoneLink}`}
+    className="transition hover:text-[#ff9a4b]"
+  >
+    {phone}
+  </a>
+
+  <span className="text-white/40">|</span>
+
+  <a
+    href="tel:+919517020212"
+    className="transition hover:text-[#ff9a4b]"
+  >
+    +91 9517020212
+  </a>
+</div>
 
             <a href={`mailto:${email}`} className="flex items-center gap-1.5">
               <Mail size={13} className="shrink-0 text-[#ff9a4b]" />

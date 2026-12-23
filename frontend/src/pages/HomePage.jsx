@@ -138,7 +138,7 @@ function HomePage() {
           }
           center
         />
-        <div role="group" aria-label="Filter services" className="mx-auto mb-6 grid max-w-[810px] grid-cols-2 gap-2 min-[820px]:grid-cols-5">
+        <div role="group" aria-label="Filter services" className="mx-auto mb-6 grid max-w-[810px] grid-cols-2 gap-2 min-[820px]:grid-cols-4">
           {serviceFilters.map(({ name, icon: Icon }) => (
             <button
               key={name ?? "all"}
