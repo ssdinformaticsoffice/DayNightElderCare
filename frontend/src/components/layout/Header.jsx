@@ -16,24 +16,24 @@ function Header() {
         <div className="mx-auto flex min-h-[38px] w-[calc(100%-24px)] max-w-[1180px] items-center justify-between gap-2 py-1.5 text-[10px] font-semibold text-white sm:w-[calc(100%-40px)] sm:text-[11px]">
           <div className="flex min-w-0 items-center gap-3 sm:gap-5">
             <div className="flex items-center gap-2 whitespace-nowrap">
-  <Phone size={13} className="shrink-0 text-[#ff9a4b]" />
+              <Phone size={13} className="shrink-0 text-[#ff9a4b]" />
 
-  <a
-    href={`tel:${phoneLink}`}
-    className="transition hover:text-[#ff9a4b]"
-  >
-    {phone}
-  </a>
+              <a
+                href={`tel:${phoneLink}`}
+                className="transition hover:text-[#ff9a4b]"
+              >
+                {phone}
+              </a>
 
-  <span className="text-white/40">|</span>
+              <span className="text-white/40">|</span>
 
-  <a
-    href="tel:+919517020212"
-    className="transition hover:text-[#ff9a4b]"
-  >
-    +91 9517020212
-  </a>
-</div>
+              <a
+                href="tel:+919517020212"
+                className="transition hover:text-[#ff9a4b]"
+              >
+                +91 9517020212
+              </a>
+            </div>
 
             <a href={`mailto:${email}`} className="flex items-center gap-1.5">
               <Mail size={13} className="shrink-0 text-[#ff9a4b]" />
@@ -61,10 +61,9 @@ function Header() {
                 to={to}
                 end={to === "/"}
                 className={({ isActive }) =>
-                  `relative rounded-full px-[13px] py-[10px] text-[12px] font-bold transition duration-200 hover:-translate-y-px hover:text-[#c34b1d] ${
-                    isActive
-                      ? "bg-transparent text-[#e64a08] after:absolute after:right-[13px] after:bottom-[1px] after:left-[13px] after:h-0.5 after:rounded after:bg-[#f15a18]"
-                      : "text-[#49443f] hover:bg-[#fff1e5]"
+                  `relative rounded-full px-[13px] py-[10px] text-[12px] font-bold transition duration-200 hover:-translate-y-px hover:text-[#c34b1d] ${isActive
+                    ? "bg-transparent text-[#e64a08] after:absolute after:right-[13px] after:bottom-[1px] after:left-[13px] after:h-0.5 after:rounded after:bg-[#f15a18]"
+                    : "text-[#49443f] hover:bg-[#fff1e5]"
                   }`
                 }
               >
@@ -101,8 +100,7 @@ function Header() {
               to={to}
               end={to === "/"}
               className={({ isActive }) =>
-                `flex items-center justify-between border-b border-[#f3e9e0] px-[3px] py-[14px] text-[14px] font-bold ${
-                  isActive ? "text-orange-600" : "text-[#211c19]"
+                `flex items-center justify-between border-b border-[#f3e9e0] px-[3px] py-[14px] text-[14px] font-bold ${isActive ? "text-orange-600" : "text-[#211c19]"
                 }`
               }
             >

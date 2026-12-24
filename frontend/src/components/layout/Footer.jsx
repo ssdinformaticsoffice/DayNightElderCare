@@ -66,34 +66,44 @@ function Footer() {
               </span>
             </div>
             <div className="flex items-center gap-3 text-[12px] text-white/65">
-  <span className="grid h-10 w-10 flex-none place-items-center rounded-[13px] bg-white/10 text-[#ff9a58]">
-    <Phone size={15} />
-  </span>
+              <span className="grid h-10 w-10 flex-none place-items-center rounded-[13px] bg-white/10 text-[#ff9a58]">
+                <Mail size={15} />
+              </span>
+              <span className="min-w-0">
+                <small className="block text-[11px] font-bold uppercase tracking-[.12em] text-white/45">
+                  Email
+                </small>
+                <a href={`mailto:${email}`} className="flex items-center gap-1.5 mt-1 block text-[15px] font-bold text-white">
+                  <span className="truncate">{email}</span>
+                </a>
+              </span>
+            </div>
+            <div className="flex items-center gap-3 text-[12px] text-white/65">
+              <span className="grid h-10 w-10 flex-none place-items-center rounded-[13px] bg-white/10 text-[#ff9a58]">
+                <Phone size={15} />
+              </span>
+              <div className="min-w-0">
+                <small className="block text-[11px] font-bold uppercase tracking-[.12em] text-white/45">
+                  Phone
+                </small>
 
-  <div className="min-w-0">
-    <small className="block text-[11px] font-bold uppercase tracking-[.12em] text-white/45">
-      Phone
-    </small>
-
-    <div className="mt-1 flex flex-wrap items-center gap-2 text-[13px] font-bold text-white">
-      <a
-        href={`tel:${phoneLink}`}
-        className="whitespace-nowrap transition hover:text-[#ffab71]"
-      >
-        {phone}
-      </a>
-
-      <span className="text-white/40">|</span>
-
-      <a
-        href="tel:+919517020212"
-        className="whitespace-nowrap transition hover:text-[#ffab71]"
-      >
-        +91 9517020212
-      </a>
-    </div>
-  </div>
-</div>
+                <div className="mt-1 flex flex-wrap items-center gap-2 text-[13px] font-bold text-white">
+                  <a
+                    href={`tel:${phoneLink}`}
+                    className="whitespace-nowrap transition hover:text-[#ffab71]"
+                  >
+                    {phone}
+                  </a>
+                  <span className="text-white/40">|</span>
+                  <a
+                    href="tel:+919517020212"
+                    className="whitespace-nowrap transition hover:text-[#ffab71]"
+                  >
+                    +91 9517020212
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -102,7 +112,7 @@ function Footer() {
         <div className="mx-auto flex w-[calc(100%-40px)] max-w-[1180px] flex-col justify-between gap-2 py-4 text-[11px] text-white/55 sm:flex-row">
           <div>
             <span className="text-sm">© 2026 DayNight ElderCare &amp; Home Nursing Care Services <a href="https://ssdinformatics.com" target="_blank" rel="noopener noreferrer"><span>Designed by <strong className="text-[#ffab71]">SSD Informatics Pvt. Ltd.</strong></span></a></span>
-            
+
           </div>
           <div>
             <span className="text-sm">Care Today. Comfort Always.</span>
