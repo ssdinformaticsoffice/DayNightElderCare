@@ -2,7 +2,7 @@ import { ArrowRight, Clock3, MapPin, Phone } from "lucide-react";
 import ContactForm from "../components/forms/ContactForm.jsx";
 import Hero from "../components/shared/Hero.jsx";
 import SectionTitle from "../components/shared/SectionTitle.jsx";
-import { address, phone, phoneLink } from "../data/siteData.js";
+import { address, phone, phoneLink, secondPhone } from "../data/siteData.js";
 
 function ContactPage() {
   return (
@@ -24,7 +24,6 @@ function ContactPage() {
               title="We’re here to provide professional home nursing care."
               text="Call anytime or send our team a message. We’re available around the clock, Monday to Sunday."
             />
-
             <a
               className="reveal mt-3 flex items-center gap-[14px] rounded-[17px] border border-[#f0e5da] bg-white p-[15px] shadow-[0_8px_20px_#40210e08] transition hover:translate-x-1 hover:border-[#eeac84]"
               href={`tel:${phoneLink}`}
@@ -32,12 +31,21 @@ function ContactPage() {
               <span className="grid h-[45px] w-[45px] flex-none place-items-center rounded-[14px] bg-[#fff0e4] text-[#d65a2d]">
                 <Phone />
               </span>
+
               <div>
                 <small className="block text-[9px] font-black tracking-[.13em] text-[#ce6234]">
                   CALL ANYTIME 24/7
                 </small>
-                <strong className="mt-1 block text-[12px]">{phone}</strong>
+
+                <a href={`tel:${phoneLink}`} className="mt-1 block text-[12px] font-bold">
+                  {phone}
+                </a>
+
+                <a href={`tel:${secondPhone}`} className="mt-1 block text-[12px] font-bold">
+                  {secondPhone}
+                </a>
               </div>
+
               <ArrowRight className="ml-auto" size={18} />
             </a>
 

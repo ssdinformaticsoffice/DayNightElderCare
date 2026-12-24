@@ -2,6 +2,7 @@ import { Activity, Baby, HeartHandshake, HeartPulse, Stethoscope, Syringe, UserR
 
 export const phone = '+91 9935963221';
 export const phoneLink = '+919935963221';
+export const secondPhone = '+91 9517020212';
 export const email = 'daynighteldercare@gmail.com';
 export const address = 'Add- GF 1 , Prem Shankar complex hariharpur power house road near by Medanta hospital Lucknow';
 export const navLinks = [
